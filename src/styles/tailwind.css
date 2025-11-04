@@ -1,1 +1,5 @@
 @import "tailwindcss";
+
+.bd {
+  @apply border border-red-400;
+}

@@ -1,11 +1,10 @@
-
-function DefaultLayout(){
-
- return <div>
-
-    123
- </div>
-
+import AppRouter from "../router";
+function DefaultLayout() {
+  return (
+    <div className="">
+      <AppRouter></AppRouter>
+    </div>
+  );
 }
 
 export default DefaultLayout;
