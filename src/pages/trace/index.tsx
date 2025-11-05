@@ -7,7 +7,7 @@ import { cn } from "@/utils/lib";
 import "@/styles/font.css";
 
 import { Button, Space, Toast, Tabs } from "antd-mobile";
-import type { ToastHandler } from "antd-mobile/es/components/toast";
+import { RightOutline } from "antd-mobile-icons";
 import { useEffect, useState } from "react";
 
 import { postSourceData } from "./api/index";
@@ -46,7 +46,7 @@ function TracePage() {
             alt=""
           />
         </div>
-        <div className="bg-white rounded-xl min-h-screen ">
+        <div className="bg-[#FFFFFD] rounded-xl min-h-screen ">
           <div className="relative w-full h-5.5 overflow-hidden">
             {/* <img src={baoImg} className=""  style={{
               filter: "drop-shadow(1px 1px 0px rgba(0, 0, 0, 1))"
@@ -70,19 +70,19 @@ function TracePage() {
 }
 
 type Tabs = {
-  k: string;
+  k: "k1" | "k2";
   label: string;
 };
 
 function Content() {
-  const [activeKey, setActiveKey] = useState<Tabs["k"]>("k1");
+  const [activeKey, setActiveKey] = useState<Tabs["k"]>("k2");
   const ks: Tabs[] = [
     { k: "k1", label: "基础信息" },
     { k: "k2", label: "生长记录" }
   ];
 
   return (
-    <div className="px-5">
+    <div className="px-5 ">
       <div className="flex">
         {ks.map((item) => (
           <div
@@ -105,13 +105,15 @@ function Content() {
 
 // 基础信息
 function BasicInfo() {
+  const [sourceData, setSource] = useState<SourceResponse>();
+
   useEffect(() => {
-    return;
     postSourceData({
       q: "IkfEBfORsaP7LsAJ1/5BmUhCFdDVaTAAuQb8EIyyJ7Lty+fKeBc7llTsqK4M1TH1"
     })
       .then((res) => {
         console.log(res);
+        setSource(res);
       })
       .catch((err: string) => {
         Toast.show({
@@ -124,40 +126,68 @@ function BasicInfo() {
   return (
     <div>
       <Space direction="vertical" block>
-        <Line label="产品名称">asdasd</Line>
-        <Line label="仓内温度">asdas</Line>
-        <Space block justify="between">
-          <Line label="监控信息"></Line>
-
-          <Line label="更新时间">12</Line>
-        </Space>
-        {/* 显示图片得 */}
-        <div className="bd aspect-video"></div>
-
-        <div className="flex justify-between">
-          <Line className="flex-1" label="仓内温度">
-            12
-          </Line>
-          <Line className="flex-1" label="仓内湿度">
-            12
-          </Line>
-        </div>
-        <div className="flex justify-between">
-          <Line className="flex-1" label="二氧化碳">
-            12
-          </Line>
-          <Line className="flex-1" label="光照强度">
-            12
-          </Line>
-        </div>
+        <Line label="产品名称">{sourceData?.crop_name}</Line>
+        <BlockInfo></BlockInfo>
+        {/* <Line label="种植日期">{sourceData?.batch_started_at}</Line> */}
+        <Line label="当前生长期">{sourceData?.current_stage}</Line>
+        <Line label="生长周期">{sourceData?.growth_stage}</Line>
+        <Line label="生产批次号">{sourceData?.batch_number}</Line>
+        {/* <Line label="出库日期">{sourceData?.growth_stage}</Line> */}
+        <Line label="生产基地">{sourceData?.production_area}</Line>
+        <Line label="生产场地">{sourceData?.production_address}</Line>
       </Space>
     </div>
   );
 }
 
+// 局部分提出
+function BlockInfo() {
+  return (
+    <Space direction="vertical" block>
+      <Space block justify="between">
+        <Line label="监控信息"></Line>
+
+        <Line label="更新时间">12</Line>
+      </Space>
+      {/* 显示图片得 */}
+      <div className="aspect-video bg-[#d9d9d9]"></div>
+
+      <div className="flex justify-between">
+        <Line className="flex-1" label="仓内温度">
+          {" "}
+        </Line>
+        <Line className="flex-1" label="仓内湿度">
+          12
+        </Line>
+      </div>
+      <div className="flex justify-between">
+        <Line className="flex-1" label="二氧化碳">
+          12
+        </Line>
+        <Line className="flex-1" label="光照强度">
+          12
+        </Line>
+      </div>
+    </Space>
+  );
+}
+
 // 生长记录
 function Source() {
-  return <div>asd</div>;
+  // 我把选择日期部分放到生长记录 在 公共部分获取数据
+  // 传入到这里 然后再向外触发 修改时间获取
+  return (
+    <div className="bd">
+      <Space direction="vertical" block>
+        <span className="text-xs mr-2 text-[#4F4F4F]">选择日期</span>
+        <div className=" bg-white flex items-center justify-between py-2 px-2 rounded-xl ">
+          <span className="text-xs">{"2023-07-01" ?? "选择日期"}</span>
+          <RightOutline />
+        </div>
+        <BlockInfo></BlockInfo>
+      </Space>
+    </div>
+  );
 }
 
 // 名称对应值 label :  xxxx
@@ -172,7 +202,7 @@ function Line({
 }) {
   return (
     <div className={cn("flex items-start justify-start", className)}>
-      <span className="text-xs leading-[1.2] mr-2 text-[#4F4F4F]">
+      <span className="flex-[0_0_auto] text-xs leading-[1.2] mr-2 text-[#4F4F4F]">
         {label}:
       </span>
       <div className=" text-xs leading-[1.2] text-[#4F4F4F] flex[0_0_auto]">
