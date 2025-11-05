@@ -17,8 +17,8 @@
     /* === 类型系统与检查 === */
     "strict": true, // 启用严格模式
     "skipLibCheck": true, // 跳过依赖类型检查（提升编译速度）
-    "noUnusedLocals": true, // 禁止未使用局部变量
-    "noUnusedParameters": true, // 禁止未使用参数
+    "noUnusedLocals": false, // 禁止未使用局部变量
+    "noUnusedParameters": false, // 禁止未使用参数
     "noFallthroughCasesInSwitch": true, // switch case 防穿透
     "noUncheckedSideEffectImports": true, // 检查 import 语法副作用
     "erasableSyntaxOnly": true, // 忽略类型擦除错误（bun + vite 推荐）
