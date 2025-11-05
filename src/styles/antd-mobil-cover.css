@@ -1,0 +1,6 @@
+/* 修复 原本有的样式问题 antd 移动端 */
+
+.adm-toast-mask .adm-toast-main-icon .adm-toast-icon {
+  display: flex;
+  justify-content: center;
+}

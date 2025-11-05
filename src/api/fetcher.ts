@@ -13,11 +13,7 @@ export async function GET<T>(
     ...config
   });
 
-  if (response.data.code == 200) {
-    return response.data.data;
-  } else {
-    return Promise.reject(response.data.message ?? "请求失败");
-  }
+  return handlerResponseResult<T>(response);
 }
 
 export async function POST<T>(
@@ -30,8 +26,15 @@ export async function POST<T>(
     data,
     config
   );
-  if (response.data.code == 200) {
-    return response.data.data;
+  return handlerResponseResult<T>(response);
+}
+
+// 简单处理结果
+function handlerResponseResult<T>(
+  response: AxiosResponse<ResultData<T>>
+): Promise<T> {
+  if ([200, 1].includes(response.data.code)) {
+    return Promise.resolve(response.data.data);
   } else {
     return Promise.reject(response.data.message ?? "请求失败");
   }

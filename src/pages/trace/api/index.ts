@@ -1,9 +1,6 @@
-import { GET } from "@/api/fetcher";
+import { GET, POST } from "@/api/fetcher";
 
-export interface TestResponse {
-  name: string;
-}
-
-export function getFetchTestData() {
-  return GET<TestResponse>("/");
+// 获取溯源数据
+export function postSourceData(params: SourceParams) {
+  return POST<SourceResponse>("/source_data", params);
 }
