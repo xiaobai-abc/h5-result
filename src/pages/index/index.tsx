@@ -13,7 +13,8 @@ const items: MenuItem[] = [
 
   {
     key: "/test",
-    label: <NavLink to="/test">测试</NavLink>
+    // label: <NavLink to="/test">测试</NavLink>
+    label: "测试"
   }
 ];
 

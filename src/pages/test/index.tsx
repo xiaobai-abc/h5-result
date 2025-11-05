@@ -4,6 +4,7 @@ import useSWR from "swr";
 // import { getFetchTestData } from "./api/index";
 import type { TestResponse } from "./api/index";
 import { useEffect } from "react";
+import t1 from "./1.png";
 
 function TestPage() {
   const { data, error, isLoading } = useSWR<TestResponse>("/api/user", GET);
@@ -25,12 +26,13 @@ function TestPage() {
 
   return (
     <div>
-      {isLoading}
+      <img className="w-full" src={t1} alt="" />
+      {/* {isLoading}
       <pre>{JSON.stringify(data)}</pre>
       -----------
       <pre>{JSON.stringify(error)}</pre>
       ---
-      <Button onClick={onClick}>请求</Button>
+      <Button onClick={onClick}>请求</Button> */}
     </div>
   );
 }
