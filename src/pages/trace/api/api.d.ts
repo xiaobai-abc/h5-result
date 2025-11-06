@@ -18,21 +18,23 @@ declare interface SourceResponse {
 // 生长记录
 // 参数 请求
 declare type GrowthRecordParams = {
-  cube_id: string;
+  // cube_id: string;
   date: string;
-  window: "1d";
-  plc_type: "air_temp_3,air_hum_3,co2,illumination";
-  camera_type: ".jpg";
-};
+  // window: "1d";
+  // plc_type: "air_temp_3,air_hum_3,co2,illumination";
+  // camera_type: ".jpg";
+} & SourceParams;
 
+type PlcChartData = {
+  value: number;
+  time: string;
+};
 declare interface GrowthRecord {
-  id: number;
-  crop_name: string;
-  batch_number: string;
-  batch_started_at: string;
-  batch_ended_at: string;
-  current_stage: string;
-  growth_stage: string;
-  production_area: string;
-  production_address: string;
+  camera_data: [{ url: string }];
+  plc_data: {
+    co2: [PlcChartData];
+    illumination: [PlcChartData];
+    air_temp_3: [PlcChartData];
+    air_hum_3: [PlcChartData];
+  };
 }

@@ -7,6 +7,6 @@ export function postSourceData(params: SourceParams) {
 
 
 // 获取生长记录数据
-export function getGrowthData(params: GrowthRecordParams) {
-  return GET<GrowthRecord>("/stage_history", params);
+export function postGrowthData(params: GrowthRecordParams) {
+  return POST<GrowthRecord>("/stage_history", params);
 }
