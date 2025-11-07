@@ -13,7 +13,8 @@ import {
   Toast,
   Tabs,
   DatePicker,
-  createErrorBlock
+  createErrorBlock,
+  ImageViewer
 } from "antd-mobile";
 import { RightOutline, ExclamationCircleFill } from "antd-mobile-icons";
 import {
@@ -86,7 +87,7 @@ function TracePage() {
       const nextDayjs = dayjs(date).add(n, "day");
       if (nextDayjs.isAfter(dayjs())) {
         Toast.show("不能选择今天之后的日期");
-        // return
+        return;
       }
 
       setDate(nextDayjs.format("YYYY-MM-DD"));
@@ -301,6 +302,7 @@ const ErrorBlock = createErrorBlock({
 // 局部分提出
 function BlockInfo() {
   const context = useContent();
+  const [visible, setVisible] = useState(false);
   const data = context.growthRecordData;
   const url = data.camera_data[0].url;
   return (
@@ -313,7 +315,14 @@ function BlockInfo() {
       {/* 显示图片得 */}
       <div className="aspect-video bg-[#d9d9d9]">
         {Boolean(url) ? (
-          <img src={url} className="w-full h-full" alt="" />
+          <img
+            src={url}
+            onClick={() => {
+              setVisible(true);
+            }}
+            className="w-full h-full"
+            alt=""
+          />
         ) : (
           <ErrorBlock
             description={<span className="text-white">暂无图片</span>}
@@ -321,6 +330,18 @@ function BlockInfo() {
             status="empty"></ErrorBlock>
         )}
       </div>
+
+      <ImageViewer
+        classNames={{
+          mask: "customize-mask",
+          body: "customize-body"
+        }}
+        image={url}
+        visible={visible}
+        onClose={() => {
+          setVisible(false);
+        }}
+      />
 
       <div className="flex justify-between">
         <Line className="flex-1" label="仓内温度">
