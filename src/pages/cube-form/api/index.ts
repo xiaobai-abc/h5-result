@@ -21,7 +21,7 @@ const { POST, GET } = withBaseURL(
           case 401:
             // 登录过期逻辑，例如跳转登录
             console.warn("登录过期");
-            // router.navigate("/cube-form/login", { replace: true });
+            router.navigate("/cube-form/login", { replace: true });
 
             break;
         }
