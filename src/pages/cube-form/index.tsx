@@ -10,7 +10,7 @@ import {
 import { AddOutline } from "antd-mobile-icons";
 import type { ImageUploadItem } from "antd-mobile";
 import { uploadFile } from "./api/upload";
-import { getUserInfo } from "./api/index";
+import { getUserInfo, postInspection } from "./api/index";
 
 const defaultValue = {
   photos: [],
@@ -24,11 +24,22 @@ const userValue = {
 function CubeForm() {
   const [loading, setLoading] = useState(true);
 
-  function onFinish(values: typeof defaultValue) { 
+  function onFinish(values: typeof defaultValue) {
+    const formData = Object.assign(values, userValue);
 
-    const formData = Object.assign(values,userValue)
-
-    // setLoading(true);
+    setLoading(true);
+    postInspection(formData)
+      .then((res) => {
+        console.log(res);
+        Toast.show({ content: "提交成功" });
+      })
+      .catch((err) => {
+        console.log(err);
+        Toast.show({ content: "提交失败", icon: "fail" });
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   }
 
   useEffect(() => {

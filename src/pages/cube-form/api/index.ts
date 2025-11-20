@@ -40,3 +40,9 @@ export function postLogin(params: LoginParams) {
 export function getUserInfo() {
   return GET<UserInfoResponse>("/info");
 }
+
+
+// 添加巡检接口
+export function postInspection(params: InspectionParams) {
+  return POST<InspectionResponse>("/inspection/add", params);
+}

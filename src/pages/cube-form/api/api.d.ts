@@ -12,7 +12,7 @@ interface CubeInfo {
 interface UserInfo {
   id: string;
   name: string;
-  account : string
+  account: string;
 }
 
 interface LoginResponse {
@@ -22,7 +22,6 @@ interface LoginResponse {
   user: UserInfo;
 }
 
-
 /**
  * 用户信息
  */
@@ -30,4 +29,18 @@ interface LoginResponse {
 interface UserInfoResponse {
   user: UserInfo;
   cube: CubeInfo;
+}
+
+/**
+ *巡检
+ */
+
+interface InspectionParams {
+  cube_id: string;
+  user_id: string;
+  photos: string[];
+  content: string;
+}
+interface InspectionResponse {
+  id: string;
 }
