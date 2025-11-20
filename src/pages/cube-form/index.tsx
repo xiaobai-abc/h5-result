@@ -141,7 +141,9 @@ function ImageCamera(props: {
         (navigator as any).getUserMedia(
           {
             video: {
-              facingMode: { exact: "environment" }
+              facingMode: { exact: "environment" },
+              width: { ideal: 500 },
+              height: { ideal: 720 }
             }
           },
           (stream: MediaStream) => {
