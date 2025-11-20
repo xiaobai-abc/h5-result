@@ -35,9 +35,14 @@ export function createFetcher(instance: AxiosInstance) {
   return { GET: bindGET(instance), POST: bindPOST(instance), instance };
 }
 
-export function withBaseURL(baseURL: string, config?: AxiosRequestConfig) {
+export function withBaseURL(
+  baseURL: string,
+  config?: AxiosRequestConfig,
+  handlerInstance?: (instance: AxiosInstance) => void
+) {
   const instance = createHttp(baseURL, config);
   // 在这里可以在使用的时候 创建自定义拦截器
+  if (handlerInstance) handlerInstance(instance);
   return createFetcher(instance);
 }
 
