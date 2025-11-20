@@ -12,7 +12,12 @@ import type { ImageUploadItem } from "antd-mobile";
 import { uploadFile } from "./api/upload";
 import { getUserInfo, postInspection } from "./api/index";
 
-const defaultValue = {
+interface DefaultValue {
+  photos: { key: string; url: string }[];
+  content: string;
+}
+
+const defaultValue: DefaultValue = {
   photos: [],
   content: ""
 };
@@ -24,10 +29,18 @@ const userValue = {
 function CubeForm() {
   const [loading, setLoading] = useState(true);
 
-  function onFinish(values: typeof defaultValue) {
-    const formData = Object.assign(values, userValue);
-
+  function onFinish(values: DefaultValue) {
     setLoading(true);
+    const data = Object.assign(values, userValue);
+    // const formData =
+    const photos = values.photos.map(
+      (item: { key: string; url: string }) => item.url
+    );
+    const formData = {
+      ...data,
+      photos
+    };
+
     postInspection(formData)
       .then((res) => {
         console.log(res);
@@ -51,8 +64,8 @@ function CubeForm() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5] p-4">
-      <div className="max-w-md mx-auto bg-white rounded-xl p-4 shadow">
+    <div className="min-h-screen bg-[#F5F5F5] p-2">
+      <div className="max-w-md mx-auto bg-white rounded-xl p-2 shadow">
         <div className="text-center text-base mb-4">立方表单</div>
         <Form
           layout="vertical"
@@ -90,15 +103,63 @@ function ImageCamera(props: {
 
   const [uploadLoading, setUploadLoading] = useState(false);
 
-  function onClickCamera() {
-    // 获取相机拍照
-    navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play();
-        setIsCamera(true);
+  async function onClickCamera() {
+    // if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    //   console.error("媒体设备API不支持");
+    //   Toast.show({ content: "媒体设备API不支持", icon: "fail" });
+    //   return;
+    // }
+
+    // navigator.mediaDevices.enumerateDevices().then((devices) => {
+    //   console.log(devices);
+    // });
+
+    if (navigator.mediaDevices) {
+      try {
+        // 获取相机拍照
+        navigator.mediaDevices
+          .getUserMedia({
+            video: {
+              facingMode: { exact: "environment" },
+              width: { ideal: 500 },
+              height: { ideal: 720 }
+            }
+          })
+          .then((stream) => {
+            if (videoRef.current) {
+              videoRef.current.srcObject = stream;
+              videoRef.current.play();
+              setIsCamera(true);
+            }
+          });
+      } catch (error) {
+        console.error(error);
+        Toast.show({ content: String(error), icon: "fail" });
       }
-    });
+    } else {
+      try {
+        (navigator as any).getUserMedia(
+          {
+            video: {
+              facingMode: { exact: "environment" }
+            }
+          },
+          (stream: MediaStream) => {
+            if (videoRef.current) {
+              videoRef.current.srcObject = stream;
+              videoRef.current.play();
+              setIsCamera(true);
+            }
+          },
+          (err: any) => {
+            Toast.show({ content: String(err), icon: "fail" });
+          }
+        );
+      } catch (error) {
+        console.error(error);
+        Toast.show({ content: String(error), icon: "fail" });
+      }
+    }
   }
 
   function onCamera() {
