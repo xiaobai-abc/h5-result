@@ -15,6 +15,10 @@ const items: MenuItem[] = [
     key: "/test",
     // label: <NavLink to="/test">测试</NavLink>
     label: "测试"
+  },
+  {
+    key: "/cube-form",
+    label: "立方体表单"
   }
 ];
 
